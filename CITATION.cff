@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this demonstration, please cite the accompanying research article."
+title: "HTCCA: Open-World Zero-Day Intrusion Detection"
+authors:
+  - family-names: Younas
+    given-names: Muhammad Zeeshan
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Younas
+      given-names: Muhammad Zeeshan
+  title: "Operationally calibrated open-world zero-day intrusion detection using hybrid conformal abstention"
+  journal: "Journal of Computer Virology and Hacking Techniques"
+  volume: 23
+  year: 2027
+  doi: 10.1007/s11416-026-00692-3
+  url: https://doi.org/10.1007/s11416-026-00692-3
+  notes: "Article 4; published online 2026-11-09."
