@@ -118,7 +118,9 @@ The article is open access under CC BY 4.0. The demo contains newly written code
 
 If you use this research or find the interactive demonstration useful in your work, you can cite the paper as follows:
 
-> Younas, M.Z. Operationally calibrated open-world zero-day intrusion detection using hybrid conformal abstention. *J Comput Virol Hack Tech* **23**, 4 (2027). [https://doi.org/10.1007/s11416-026-00692-3](https://doi.org/10.1007/s11416-026-00692-3)
+> Younas, M.Z. Operationally calibrated open-world zero-day intrusion detection using hybrid conformal abstention. *J Comput Virol Hack Tech* **23**, 4 (2027).
+
+**Paper link (DOI):** [https://doi.org/10.1007/s11416-026-00692-3](https://doi.org/10.1007/s11416-026-00692-3)
 
 ```bibtex
 @article{younas2027htcca,
