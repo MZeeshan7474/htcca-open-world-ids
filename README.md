@@ -15,7 +15,7 @@
 
 An interactive research demonstration of an open-world intrusion detection framework that separates potentially novel threats from ambiguous traffic requiring analyst review. The project accompanies my peer-reviewed article in the *Journal of Computer Virology and Hacking Techniques* (Springer Nature), published online on November 9, 2026.
 
-**[Read the published paper](https://doi.org/10.1007/s11416-026-00692-3)** · **[Explore the simulator source](index.html)** · **[View benchmark results](published_results.csv)**
+**[Read the published paper](https://doi.org/10.1007/s11416-026-00692-3)** · **[Interactive simulation](#03--proposed-methodology--interactive-simulation)** · **[View benchmark results](published_results.csv)**
 
 > This is an educational implementation using trained models on synthetic flow data and browser-based replay of precomputed predictions. It is not the original experimental implementation or a numerical replication of the published paper.
 
@@ -39,28 +39,19 @@ Closed-world classifiers assume that every attack category encountered during te
 
 Download or clone this repository and open `index.html` in a modern browser. The demo requires no server, API key or Python installation. To host it publicly, enable GitHub Pages from **Settings → Pages → Deploy from a branch → main → / (root)**. The data and frontend are included in this repository.
 
-## 03 · Proposed methodology
+## 03 · Proposed methodology & interactive simulation
 
-```mermaid
-flowchart TD
-    A[Flow-level features] --> B[Random Forest + seven novelty scores]
-    B --> C[Benign-percentile normalization + learned fusion]
-    C --> D{Exceeds calibrated UNKNOWN threshold?}
-    D -->|Yes| E[UNKNOWN: novelty alert]
-    D -->|No| F[Class-conditional conformal prediction]
-    F -->|Singleton| G[Accepted BENIGN or known attack]
-    F -->|Empty or multiple labels| H[REVIEW: analyst inspection]
-    classDef alert fill:#fee2e2,stroke:#b91c1c,color:#7f1d1d
-    classDef review fill:#fef3c7,stroke:#b45309,color:#78350f
-    classDef accept fill:#dcfce7,stroke:#15803d,color:#14532d
-    class E alert
-    class H review
-    class G accept
-```
+HTCCA follows a two-stage open-world detection process. A Random Forest classifier trained without the held-out attack family generates probability-based uncertainty scores, which are combined with prototype distance, PCA reconstruction error and EVT tail evidence using learned fusion weights. A benign-calibrated threshold assigns novel flows to **UNKNOWN**; remaining flows undergo class-conditional conformal prediction, accepting singleton predictions and routing empty or multi-label prediction sets to **REVIEW**.
 
-The seven fusion components are entropy, maximum-softmax-probability uncertainty (MSP), margin uncertainty, Energy, prototype distance, PCA reconstruction error and EVT tail evidence. Isolation Forest is a standalone baseline in the paper, not a fusion component.
+<p align="center">
+  <a href="https://mzeeshan7474.github.io/htcca-open-world-ids/"><img alt="Launch interactive HTCCA simulator" src="https://img.shields.io/badge/Launch%20Interactive%20Simulation-HTCCA-087F8C?style=for-the-badge&logo=github&logoColor=white"></a>
+</p>
 
-The synthetic implementation fits preprocessing and Random Forest models on known classes only. Benign calibration scores establish percentile mappings and UNKNOWN thresholds. Nonnegative fusion weights are fitted using benign examples and pseudo-unknown known-class calibration examples. The conformal stage uses a class-specific 90th-percentile threshold with probability and prototype-distance nonconformity. No held-out family is used for model fitting or calibration.
+Explore the two-stage decision process, change the held-out family and false-positive budget, inspect individual flow decisions, and compare detection methods using synthetic model outputs.
+
+**[View HTML source](index.html)** · **[Download project ZIP](https://github.com/MZeeshan7474/htcca-open-world-ids/archive/refs/heads/main.zip)**
+
+*The online launch link requires GitHub Pages to be enabled. Alternatively, extract the ZIP and open `index.html` locally. The interactive simulator is a synthetic demonstration of the methodology, not a reproduction of the published numerical results.*
 
 ## 04 · Published research findings
 
