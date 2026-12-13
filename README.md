@@ -15,7 +15,7 @@
 
 An interactive research demonstration of an open-world intrusion detection framework that separates potentially novel threats from ambiguous traffic requiring analyst review. The project accompanies my peer-reviewed article in the *Journal of Computer Virology and Hacking Techniques* (Springer Nature), published online on November 9, 2026.
 
-**[Read the published paper](https://doi.org/10.1007/s11416-026-00692-3)** · **[Interactive simulation](#03--proposed-methodology--interactive-simulation)** · **[View benchmark results](published_results.csv)**
+**[Read the published paper](https://doi.org/10.1007/s11416-026-00692-3)** · **[Launch interactive simulation](https://mzeeshan7474.github.io/htcca-open-world-ids/)** · **[View benchmark results](published_results.csv)**
 
 > This is an educational implementation using trained models on synthetic flow data and browser-based replay of precomputed predictions. It is not the original experimental implementation or a numerical replication of the published paper.
 
@@ -43,15 +43,17 @@ Download or clone this repository and open `index.html` in a modern browser. The
 
 HTCCA follows a two-stage open-world detection process. A Random Forest classifier trained without the held-out attack family generates probability-based uncertainty scores, which are combined with prototype distance, PCA reconstruction error and EVT tail evidence using learned fusion weights. A benign-calibrated threshold assigns novel flows to **UNKNOWN**; remaining flows undergo class-conditional conformal prediction, accepting singleton predictions and routing empty or multi-label prediction sets to **REVIEW**.
 
-<p align="center">
-  <a href="https://mzeeshan7474.github.io/htcca-open-world-ids/"><img alt="Launch interactive HTCCA simulator" src="https://img.shields.io/badge/Launch%20Interactive%20Simulation-HTCCA-087F8C?style=for-the-badge&logo=github&logoColor=white"></a>
-</p>
+[![HTCCA simulation replay: animated flow routing, novelty scores and analyst triage](assets/simulation-preview.svg)](https://mzeeshan7474.github.io/htcca-open-world-ids/)
+
+**[▶ Open the full interactive HTML simulation](https://mzeeshan7474.github.io/htcca-open-world-ids/)**
+
+*Animated preview of the synthetic replay using the precomputed model outputs. Click the preview to open the interactive dashboard with working controls.*
 
 Explore the two-stage decision process, change the held-out family and false-positive budget, inspect individual flow decisions, and compare detection methods using synthetic model outputs.
 
 **[View HTML source](index.html)** · **[Download project ZIP](https://github.com/MZeeshan7474/htcca-open-world-ids/archive/refs/heads/main.zip)**
 
-*The online launch link requires GitHub Pages to be enabled. Alternatively, extract the ZIP and open `index.html` locally. The interactive simulator is a synthetic demonstration of the methodology, not a reproduction of the published numerical results.*
+*To run offline, extract the ZIP and open `index.html` locally. The interactive simulator is a synthetic demonstration of the methodology, not a reproduction of the published numerical results.*
 
 ## 04 · Published research findings
 
