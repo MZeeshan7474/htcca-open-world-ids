@@ -45,7 +45,11 @@ HTCCA follows a two-stage open-world detection process. A Random Forest classifi
 
 [![HTCCA simulation replay: animated flow routing, novelty scores and analyst triage](assets/simulation-preview.svg)](https://mzeeshan7474.github.io/htcca-open-world-ids/)
 
-**[▶ Open the full interactive HTML simulation](https://mzeeshan7474.github.io/htcca-open-world-ids/)**
+<p align="center">
+  <a href="https://mzeeshan7474.github.io/htcca-open-world-ids/">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Open%20the%20full%20interactive%20HTML%20simulation-087F8C?style=for-the-badge" alt="Open the full interactive HTML simulation">
+  </a>
+</p>
 
 *Animated preview of the synthetic replay using the precomputed model outputs. Click the preview to open the interactive dashboard with working controls.*
 
