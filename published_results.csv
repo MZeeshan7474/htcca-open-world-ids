@@ -1,0 +1,6 @@
+dataset,configuration,target_benign_unknown_fpr_pct,strict_unknown_detection_pct,unknown_review_detection_pct,observed_benign_unknown_fpr_pct,benign_total_escalation_pct,source_section
+CIC-IDS2017,Entropy,1,19.6,,,,4.1
+CIC-IDS2017,HTCCA,1,10.68,,1.62,,4.7
+CIC-IDS2017,HTCCA-Conformal,1,10.68,30.62,1.62,10.89,4.1
+CIC-IDS2017,HTCCA without Energy,1,25.43,,0.69,,4.7
+UNSW-NB15,HTCCA,1,33.51,,0.98,,4.8
